@@ -1,0 +1,51 @@
+{
+  "name": "yapper",
+  "version": "1.0.0",
+  "description": "Local, offline text-to-speech with voice cloning, powered by Piper + a zero-shot cloning engine",
+  "main": "./out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "preview": "electron-vite preview",
+    "package": "electron-builder --win --publish never",
+    "setup": "pwsh -ExecutionPolicy Bypass -File scripts/setup.ps1",
+    "icons": "node --experimental-strip-types scripts/make-icons.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test tests/store-logic.test.ts tests/constants.test.ts",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "keywords": [
+    "tts",
+    "text-to-speech",
+    "voice-cloning",
+    "piper",
+    "electron",
+    "offline"
+  ],
+  "license": "ISC",
+  "dependencies": {
+    "@tailwindcss/vite": "^4.2.2",
+    "clsx": "^2.1.1",
+    "electron-store": "^8.2.0",
+    "framer-motion": "^12.38.0",
+    "lucide-react": "^1.8.0",
+    "tailwind-merge": "^3.5.0",
+    "tailwindcss": "^4.2.2",
+    "uiohook-napi": "^1.5.5"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^4.7.0",
+    "electron": "^41.2.0",
+    "electron-builder": "^26.8.1",
+    "electron-vite": "^5.0.0",
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5",
+    "react-router-dom": "^7.14.0",
+    "sharp": "^0.34.5",
+    "to-ico": "^1.1.5",
+    "typescript": "^6.0.2",
+    "vite": "^7.3.2"
+  }
+}

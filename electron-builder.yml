@@ -1,0 +1,36 @@
+appId: com.yapper.app
+productName: Yapper
+directories:
+  output: dist/
+  buildResources: build
+win:
+  target:
+    - nsis
+  icon: build/icon.ico
+  signAndEditExecutable: false
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Yapper
+  uninstallDisplayName: Yapper
+npmRebuild: false
+asar: true
+# Native .node addons (uiohook-napi, sharp) must stay unpacked so they load at runtime.
+asarUnpack:
+  - "**/*.node"
+# Native engines ship beside the app, not inside the asar, so they're executable.
+extraResources:
+  - from: resources/tts
+    to: tts
+  - from: resources/tts-clone
+    to: tts-clone
+  - from: resources/ffmpeg
+    to: ffmpeg
+  - from: build/icon.ico
+    to: icons/icon.ico
+  - from: build/icon.png
+    to: icons/icon.png
+files:
+  - out/**/*

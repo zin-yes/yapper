@@ -1,0 +1,21 @@
+node_modules/
+out/
+dist/
+.tmp-icons/
+build/icon.ico
+build/icon.png
+
+# Native engine binaries + model weights are fetched by `npm run setup`
+# (kept out of git; see resources/README.md)
+resources/tts/*
+resources/tts-clone/*
+resources/ffmpeg/*
+!resources/**/.gitkeep
+!resources/README.md
+
+# Logs / editor cruft
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
